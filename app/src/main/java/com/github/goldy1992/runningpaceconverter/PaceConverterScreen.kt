@@ -1,13 +1,12 @@
 package com.github.goldy1992.runningpaceconverter
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -50,10 +49,10 @@ val raceDistances = listOf(
 
 @Composable
 fun PaceConverterScreen(modifier: Modifier = Modifier) {
-    var selectedUnit by remember { mutableStateOf(PaceUnit.MinPerKm) }
-    var hours by remember { mutableStateOf("") }
-    var minutes by remember { mutableStateOf("") }
-    var seconds by remember { mutableStateOf("") }
+    var selectedUnit by rememberSaveable { mutableStateOf(PaceUnit.MinPerKm) }
+    var hours by rememberSaveable { mutableStateOf("") }
+    var minutes by rememberSaveable { mutableStateOf("") }
+    var seconds by rememberSaveable { mutableStateOf("") }
 
     val totalSecondsPerUnit = (hours.toIntOrNull() ?: 0) * 3600 +
             (minutes.toIntOrNull() ?: 0) * 60 +
@@ -67,13 +66,6 @@ fun PaceConverterScreen(modifier: Modifier = Modifier) {
             .verticalScroll(scrollState)
             .padding(16.dp)
     ) {
-        Text(
-            text = "Convert Running Paces",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
-        )
-        
-        Spacer(modifier = Modifier.height(16.dp))
 
         Text(text = "Units", fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
