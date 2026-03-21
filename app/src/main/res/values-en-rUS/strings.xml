@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Pace Converter</string>
+    <string name="units_label">Units</string>
+    <string name="min_per_km">min/km</string>
+    <string name="min_per_mile">min/mile</string>
+    <string name="input_pace_label">Input Pace</string>
+    <string name="hrs_label">hrs</string>
+    <string name="mins_label">mins</string>
+    <string name="secs_label">secs</string>
+    <string name="minutes_per_mile">minutes per mile</string>
+    <string name="minutes_per_km">minutes per kilometer</string>
+    <string name="pace_in_format">Pace in %1$s</string>
+    <string name="h_m_s_hint">(h : m : s)</string>
+    <string name="summary_text">Summary of race distance times running at this pace.</string>
+    <string name="race_distance_header">Race Distance</string>
+    <string name="time_header">Time (h:m:s)</string>
+    <string name="half_marathon">Half Marathon</string>
+    <string name="marathon">Marathon</string>
+    <string name="toggle_dark_mode">Toggle Dark Mode</string>
+</resources>

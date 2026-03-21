@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -17,34 +18,26 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.truncate
+import com.github.goldy1992.runningpaceconverter.R
 
 const val conversionConst = 1.60934460
-const val ONE_KM = 1
-const val ONE_MILE = 1.609344
-const val TWO_KM = 2
-const val FIVE_KM = 5
-const val TEN_KM = 10
-const val FIFTEEN_KM = 15
-const val TEN_MILE = 16.09
-const val HALF_MARATHON = 21.1
-const val MARATHON = 42.2
 
-
-enum class PaceUnit(val label: String) {
-    MinPerKm("min/km"),
-    MinPerMile("min/mile")
+enum class PaceUnit(val labelRes: Int) {
+    MinPerKm(R.string.min_per_km),
+    MinPerMile(R.string.min_per_mile)
 }
 
-data class RaceDistance(val name: String, val distanceKm: Double)
+data class RaceDistance(val nameRes: Int, val distanceKm: Double)
 
-val raceDistances = listOf(
-    RaceDistance("2 km", 2.0),
-    RaceDistance("5 km", 5.0),
-    RaceDistance("10 km", 10.0),
-    RaceDistance("15 km", 15.0),
-    RaceDistance("10 miles", 16.0934),
-    RaceDistance("Half Marathon", 21.0975),
-    RaceDistance("Marathon", 42.195)
+@Composable
+fun getRaceDistances() = listOf(
+    RaceDistance(R.string.dist_2km, 2.0),
+    RaceDistance(R.string.dist_5km, 5.0),
+    RaceDistance(R.string.dist_10km, 10.0),
+    RaceDistance(R.string.dist_15km, 15.0),
+    RaceDistance(R.string.dist_10miles, 16.0934),
+    RaceDistance(R.string.half_marathon, 21.0975),
+    RaceDistance(R.string.marathon, 42.195)
 )
 
 @Composable
@@ -67,24 +60,24 @@ fun PaceConverterScreen(modifier: Modifier = Modifier) {
             .padding(16.dp)
     ) {
 
-        Text(text = "Units", fontWeight = FontWeight.SemiBold)
+        Text(text = stringResource(R.string.units_label), fontWeight = FontWeight.SemiBold)
         Row(verticalAlignment = Alignment.CenterVertically) {
             PaceUnit.values().forEach { unit ->
                 RadioButton(
                     selected = (selectedUnit == unit),
                     onClick = { selectedUnit = unit }
                 )
-                Text(text = unit.label, modifier = Modifier.padding(end = 16.dp))
+                Text(text = stringResource(unit.labelRes), modifier = Modifier.padding(end = 16.dp))
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Text(text = "Input Pace", fontWeight = FontWeight.SemiBold)
+        Text(text = stringResource(R.string.input_pace_label), fontWeight = FontWeight.SemiBold)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PaceInput(value = hours, onValueChange = { hours = it }, label = "hrs")
-            PaceInput(value = minutes, onValueChange = { minutes = it }, label = "mins")
-            PaceInput(value = seconds, onValueChange = { seconds = it }, label = "secs")
+            PaceInput(value = hours, onValueChange = { hours = it }, label = stringResource(R.string.hrs_label))
+            PaceInput(value = minutes, onValueChange = { minutes = it }, label = stringResource(R.string.mins_label))
+            PaceInput(value = seconds, onValueChange = { seconds = it }, label = stringResource(R.string.secs_label))
         }
 
         Spacer(modifier = Modifier.height(24.dp))
@@ -92,9 +85,9 @@ fun PaceConverterScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(16.dp))
         val isKm = selectedUnit == PaceUnit.MinPerKm
 
-        val convertedText =  if (isKm) "minutes per mile" else "minutes per kilometer"
+        val convertedText = if (isKm) stringResource(R.string.minutes_per_mile) else stringResource(R.string.minutes_per_km)
         Text(
-            text = "Pace in $convertedText",
+            text = stringResource(R.string.pace_in_format, convertedText),
             fontWeight = FontWeight.Bold
         )
         Text(
@@ -102,11 +95,11 @@ fun PaceConverterScreen(modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
-        Text(text = "(h : m : s)", fontSize = 12.sp)
+        Text(text = stringResource(R.string.h_m_s_hint), fontSize = 12.sp)
 
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Summary of race distance times running at this pace.",
+            text = stringResource(R.string.summary_text),
             style = MaterialTheme.typography.bodySmall
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -129,6 +122,7 @@ fun PaceInput(value: String, onValueChange: (String) -> Unit, label: String) {
 
 @Composable
 fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
+    val distances = getRaceDistances()
     Card(
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier.fillMaxWidth()
@@ -140,12 +134,12 @@ fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
                     .padding(vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(text = "Race Distance", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
-                Text(text = "Time (h:m:s)", fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.race_distance_header), fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                Text(text = stringResource(R.string.time_header), fontWeight = FontWeight.Bold)
             }
             HorizontalDivider()
             
-            raceDistances.forEach { race ->
+            distances.forEach { race ->
                 val distanceInUnits = if (unit == PaceUnit.MinPerKm) {
                     race.distanceKm
                 } else {
@@ -160,8 +154,8 @@ fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
                         .padding(vertical = 8.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(text = race.name, modifier = Modifier.weight(1f))
-                    Text(text = formatTime(totalRaceSeconds))
+                    Text(text = stringResource(race.nameRes), modifier = Modifier.weight(1f))
+                    Text(text = formatTimeSimplified(totalRaceSeconds))
                 }
                 HorizontalDivider(thickness = 0.5.dp)
             }
@@ -170,12 +164,18 @@ fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
 }
 
 fun formatTime(totalSeconds: Int, isKm: Boolean = true): String {
-    var modifier = if(isKm)  (totalSeconds * conversionConst) else (totalSeconds / conversionConst)
+    var modifier = if(isKm) (totalSeconds * conversionConst) else (totalSeconds / conversionConst)
     val h: Int = truncate(modifier / (60 * 60)).toInt()
     modifier -= (h * 60 * 60)
-    // totalSeconds > 60 =>  more than 1 minute
-    val m: Int = if (totalSeconds > 60 )  truncate(modifier / 60).toInt() else 0
-    val s :Int = ceil(modifier).toInt() % 60
+    val m: Int = if (totalSeconds > 60 ) truncate(modifier / 60).toInt() else 0
+    val s: Int = ceil(modifier).toInt() % 60
+    return String.format(Locale.getDefault(), "%02d:%02d:%02d", h, m, s)
+}
+
+fun formatTimeSimplified(totalSeconds: Int): String {
+    val h = totalSeconds / 3600
+    val m = (totalSeconds % 3600) / 60
+    val s = totalSeconds % 60
     return String.format(Locale.getDefault(), "%02d:%02d:%02d", h, m, s)
 }
 

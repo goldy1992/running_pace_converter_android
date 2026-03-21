@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">เครื่องมือแปลงเพซการวิ่ง</string>
+    <string name="units_label">หน่วย</string>
+    <string name="min_per_km">นาที/กม.</string>
+    <string name="min_per_mile">นาที/ไมล์</string>
+    <string name="input_pace_label">ป้อนเพซ</string>
+    <string name="hrs_label">ชม.</string>
+    <string name="mins_label">นาที</string>
+    <string name="secs_label">วิ</string>
+    <string name="minutes_per_mile">นาทีต่อไมล์</string>
+    <string name="minutes_per_km">นาทีต่อกิโลเมตร</string>
+    <string name="pace_in_format">เพซในหน่วย %1$s</string>
+    <string name="h_m_s_hint">(ชม : น : ว)</string>
+    <string name="summary_text">สรุปเวลาในการวิ่งระยะทางต่างๆ ด้วยเพซนี้</string>
+    <string name="race_distance_header">ระยะทางการแข่งขัน</string>
+    <string name="time_header">เวลา (ชม:น:ว)</string>
+    <string name="dist_2km">2 กม.</string>
+    <string name="dist_5km">5 กม.</string>
+    <string name="dist_10km">10 กม.</string>
+    <string name="dist_15km">15 กม.</string>
+    <string name="dist_10miles">10 ไมล์</string>
+    <string name="half_marathon">ฮาล์ฟมาราธอน</string>
+    <string name="marathon">มาราธอน</string>
+    <string name="toggle_dark_mode">สลับโหมดมืด</string>
+</resources>
