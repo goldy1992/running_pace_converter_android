@@ -18,9 +18,8 @@ import androidx.compose.ui.unit.sp
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.truncate
-import com.github.goldy1992.runningpaceconverter.R
 
-const val conversionConst = 1.60934460
+const val CONVERSION_CONST = 1.60934460
 
 enum class PaceUnit(val labelRes: Int) {
     MinPerKm(R.string.min_per_km),
@@ -164,7 +163,7 @@ fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
 }
 
 fun formatTime(totalSeconds: Int, isKm: Boolean = true): String {
-    var modifier = if(isKm) (totalSeconds * conversionConst) else (totalSeconds / conversionConst)
+    var modifier = if(isKm) (totalSeconds * CONVERSION_CONST) else (totalSeconds / CONVERSION_CONST)
     val h: Int = truncate(modifier / (60 * 60)).toInt()
     modifier -= (h * 60 * 60)
     val m: Int = if (totalSeconds > 60 ) truncate(modifier / 60).toInt() else 0
