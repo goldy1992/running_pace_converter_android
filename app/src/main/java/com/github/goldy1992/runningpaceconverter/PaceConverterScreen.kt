@@ -16,6 +16,20 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
+import kotlin.math.ceil
+import kotlin.math.truncate
+
+const val conversionConst = 1.60934460
+const val ONE_KM = 1
+const val ONE_MILE = 1.609344
+const val TWO_KM = 2
+const val FIVE_KM = 5
+const val TEN_KM = 10
+const val FIFTEEN_KM = 15
+const val TEN_MILE = 16.09
+const val HALF_MARATHON = 21.1
+const val MARATHON = 42.2
+
 
 enum class PaceUnit(val label: String) {
     MinPerKm("min/km"),
@@ -84,13 +98,15 @@ fun PaceConverterScreen(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(24.dp))
         HorizontalDivider()
         Spacer(modifier = Modifier.height(16.dp))
+        val isKm = selectedUnit == PaceUnit.MinPerKm
 
+        val convertedText =  if (isKm) "minutes per mile" else "minutes per kilometer"
         Text(
-            text = "Pace in ${selectedUnit.label}",
+            text = "Pace in $convertedText",
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = formatTime(totalSecondsPerUnit),
+            text = formatTime(totalSecondsPerUnit, isKm),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold
         )
@@ -161,10 +177,13 @@ fun RaceDistanceTable(totalSecondsPerUnit: Int, unit: PaceUnit) {
     }
 }
 
-fun formatTime(totalSeconds: Int): String {
-    val h = totalSeconds / 3600
-    val m = (totalSeconds % 3600) / 60
-    val s = totalSeconds % 60
+fun formatTime(totalSeconds: Int, isKm: Boolean = true): String {
+    var modifier = if(isKm)  (totalSeconds * conversionConst) else (totalSeconds / conversionConst)
+    val h: Int = truncate(modifier / (60 * 60)).toInt()
+    modifier -= (h * 60 * 60)
+    // totalSeconds > 60 =>  more than 1 minute
+    val m: Int = if (totalSeconds > 60 )  truncate(modifier / 60).toInt() else 0
+    val s :Int = ceil(modifier).toInt() % 60
     return String.format(Locale.getDefault(), "%02d:%02d:%02d", h, m, s)
 }
 
