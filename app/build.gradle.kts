@@ -14,9 +14,9 @@ android {
 
     defaultConfig {
         applicationId = "com.github.goldy1992.runningpaceconverter"
-        minSdk = 23
-        targetSdk = 36
-        versionCode = 1
+        minSdk = 24
+        targetSdk = 37
+        versionCode = 2
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
